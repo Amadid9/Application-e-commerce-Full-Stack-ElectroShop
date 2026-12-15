@@ -1,0 +1,248 @@
+.counter {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 22px;
+  border-radius: 4px;
+  color: #111111;
+  background: #fde047;
+  border: 3px solid #111111;
+  box-shadow: 5px 5px 0px #111111;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  margin-bottom: 28px;
+
+  &:hover {
+    background: #facc15;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px #111111;
+  }
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0px #111111;
+  }
+
+  &:focus-visible {
+    outline: 3px dashed #ff3b30;
+    outline-offset: 4px;
+  }
+}
+
+.hero {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 36px;
+  background: #ffffff;
+  border: 3px solid #111111;
+  box-shadow: 8px 8px 0px #111111;
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: rotate(0deg);
+  }
+
+  .base {
+    width: 160px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+    background: #ffffff;
+    border: 2.5px solid #111111;
+    padding: 6px 10px;
+    box-shadow: 3px 3px 0px #111111;
+  }
+
+  .framework {
+    z-index: 2;
+    top: -14px;
+    right: -18px;
+    height: 30px;
+    width: auto;
+    transform: rotate(8deg);
+  }
+
+  .vite {
+    z-index: 2;
+    bottom: -14px;
+    left: -18px;
+    height: 28px;
+    width: auto;
+    transform: rotate(-7deg);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  padding: 44px 24px;
+
+  @media (max-width: 1024px) {
+    padding: 32px 16px 24px;
+    gap: 20px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  gap: 24px;
+  padding: 32px 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+  border-top: 3px solid #111111;
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 28px;
+    background: #fffbeb;
+    border: 3px solid #111111;
+    box-shadow: 6px 6px 0px #111111;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:nth-child(even) {
+      background: #ecfeff;
+    }
+
+    &:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px #111111;
+    }
+
+    @media (max-width: 1024px) {
+      padding: 22px 18px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    background: #111111;
+    color: #fde047;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+
+    .icon {
+      margin-inline: auto;
+    }
+  }
+}
+
+#docs {
+  border-right: none;
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: none;
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 3px;
+    background: #ffffff;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0px #111111;
+    display: inline-flex;
+    padding: 7px 13px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+
+    &:hover {
+      background: #ff90e8;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #111111;
+    }
+
+    &:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    .button-icon {
+      height: 16px;
+      width: 16px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 10px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 72px;
+  border-top: 3px solid #111111;
+
+  @media (max-width: 1024px) {
+    height: 44px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+  border-top: 3px solid #111111;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    border: 7px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: #111111;
+  }
+
+  &::after {
+    right: 0;
+    border-right-color: #111111;
+  }
+}
